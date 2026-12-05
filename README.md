@@ -1,4 +1,4 @@
-# KLM Cut v1.1 — Editor Video (PWA + Windows .exe + Android APK)
+# KLM Cut v1.2 — Editor Video Pro (PWA + Windows .exe + Android APK)
 
 Editor video lengkap yang berjalan di browser, bisa dipasang sebagai aplikasi di **HP (Android/iPhone)** dan **PC**, plus **Windows `.exe`** dan **APK Android**. Semua proyek & media tersimpan di perangkat (offline, tanpa server).
 
@@ -66,6 +66,20 @@ PWA butuh alamat **HTTPS**. Cara termudah dengan GitHub Pages:
 
 **Ekspor**: **MP4 (H.264)** frame-akurat lewat WebCodecs (kecepatan menyesuaikan perangkat, tidak ada frame hilang) · WebM · 480p–4K · 24/25/30/50/60 fps · 4 tingkat kualitas · audio saja (WAV) · foto frame (PNG) · subtitle (SRT) · file proyek `.klmcut` (backup/pindah perangkat) · bagikan langsung di HP.
 
+**Baru di v1.2 — Studio Pro**
+- **Beranda "Alat AI & kreator"**: subtitle otomatis, hapus jeda, short otomatis, hapus latar, kamera + teleprompter, rekam layar, peredam bising, video ke GIF — langsung dari beranda, sekali klik.
+- **Hapus jeda otomatis**: memotong bagian hening/napas di video trek utama, dengan pratinjau penanda, ambang otomatis, dan opsi ikut memotong subtitle.
+- **Edit lewat transkrip**: klik kalimat di transkrip untuk membuangnya dari video; cari kata; tandai kata pengisi ("eh", "em", "anu").
+- **Short otomatis**: AI memilih bagian paling hidup dari video panjang (suara + pergantian adegan) → proyek baru 9:16 / 1:1 / 4:5, opsional bingkai ulang AI & subtitle.
+- **Deteksi adegan**: memotong klip di setiap pergantian adegan.
+- **Pelacakan gerak**: teks, stiker, atau hamparan mengikuti objek di video.
+- **Grading warna Pro**: kurva RGB/merah/hijau/biru interaktif, HSL 8 warna, impor LUT `.cube`, 12 look sinematik (Teal & Oranye, Film Hangat, Bleach Bypass, Cyberpunk, Noir, dll) dengan intensitas — juga untuk lapisan penyesuaian.
+- **Zoom otomatis**: perbesar/perkecil, punch-in, geser, Ken Burns, denyut mengikuti ketukan.
+- **Lapisan dinamis**: progress bar, progress titik, hitung waktu, visualizer audio (batang, cermin, lingkar, gelombang) yang bergerak mengikuti audio dan ikut terekspor.
+- **Gaya subtitle viral**: 8 gaya (Pop Tegas, Karaoke, Neon, Kotak Gelap, Komik, Mesin Ketik, Gradasi…), sorot kata kunci otomatis, HURUF BESAR, pecah subtitle jadi 3 kata.
+- **Kamera + teleprompter** (naskah bergulir saat merekam, kamera depan/belakang) dan **rekam layar** dengan mikrofon (PC).
+- **Ekspor GIF animasi** dan **palet perintah** `Ctrl+K` untuk mencari semua alat, efek, filter, dan transisi.
+
 **Fitur Pro (v1.1)**
 - **AI**: potong latar orang tanpa layar hijau (hapus latar, ganti dengan warna/gambar, atau buramkan) · reframe otomatis ke 9:16/1:1 · stabilisasi video · warna otomatis & samakan warna dengan klip lain · sensor wajah/area (mosaik/buram) · retouch kulit/halus.
 - **Kurva kecepatan** (speed ramp): 8 preset (dramatis, lompatan, bullet time, dll) + 5 titik yang bisa diatur; pemotongan dan ekspor mengikuti kurva. **Video mundur** (reverse).
@@ -79,7 +93,7 @@ PWA butuh alamat **HTTPS**. Cara termudah dengan GitHub Pages:
 
 ## Pintasan keyboard
 
-Spasi putar/jeda · Ctrl+B / S potong · Q / W hapus kiri/kanan · Delete hapus · Ctrl+Z / Ctrl+Y · Ctrl+C / V / X / D · Ctrl+A · ← → frame · Shift+← → 1 detik · ↑ ↓ ke potongan · Home/End · M penanda · K keyframe · + / − zoom · Shift+Z muat · Ctrl+I impor · Ctrl+E ekspor · Ctrl+S simpan · Ctrl+scroll zoom timeline · Alt+scroll skala objek.
+Ctrl+K palet perintah · Spasi putar/jeda · Ctrl+B / S potong · Q / W hapus kiri/kanan · Delete hapus · Ctrl+Z / Ctrl+Y · Ctrl+C / V / X / D · Ctrl+A · ← → frame · Shift+← → 1 detik · ↑ ↓ ke potongan · Home/End · M penanda · K keyframe · + / − zoom · Shift+Z muat · Ctrl+I impor · Ctrl+E ekspor · Ctrl+S simpan · Ctrl+scroll zoom timeline · Alt+scroll skala objek.
 
 ## Catatan
 
@@ -87,7 +101,7 @@ Spasi putar/jeda · Ctrl+B / S potong · Q / W hapus kiri/kanan · Delete hapus 
 - Audio MP4 memakai **AAC** bila browser mendukung (umumnya Windows/Android); jika tidak, memakai **Opus** (diputar normal di Chrome, VLC, Android, YouTube).
 - Teks otomatis AI & Google Fonts butuh internet **sekali** untuk mengunduh; setelah itu tersimpan dan bisa offline.
 - Fitur AI (potong latar, teks otomatis, TTS) mengunduh model kecil dari internet sekali; setelah itu tersimpan.
-- Belum ada: sinkron cloud antar perangkat (pakai file `.klmcut` untuk memindahkan proyek). Tidak ada konten/fitur berbayar milik CapCut; semua aset bawaan orisinal.
+- Belum ada: sinkron cloud antar perangkat (pakai file `.klmcut` untuk memindahkan proyek). Semua aset bawaan (efek, transisi, templat, look warna, gaya subtitle) dibuat sendiri dan orisinal.
 
 ## Build ulang .exe (opsional)
 

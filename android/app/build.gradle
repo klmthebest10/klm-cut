@@ -13,8 +13,8 @@ android {
         applicationId 'com.klm.cut'
         minSdk 24
         targetSdk 34
-        versionCode 100 + runNo
-        versionName "1.1.${runNo}"
+        versionCode 200 + runNo
+        versionName "1.2.${runNo}"
     }
 
     signingConfigs {

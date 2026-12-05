@@ -72,14 +72,15 @@ const Comp = {
     const st = c.style, p = P();
     const unit = Math.min(p.width, p.height) / 1080;
     let mult = clamp(Math.round(rk * clamp(c.scale || 1, 1, 3) * 4) / 4, .25, 4);
-    const full = c.text || ' ';
+    const full = st.upper ? (c.text || ' ').toLocaleUpperCase('id-ID') : (c.text || ' ');
+    const kwSet = c.kw && c.kw.length ? new Set(c.kw.map(w => w.toLowerCase())) : null;
     const chars = mods.chars == null ? 1 : mods.chars;
     const vis = chars >= 1 ? full.length : Math.round(full.length * clamp(chars, 0, 1));
     const nWords = (full.match(/\S+/g) || []).length;
     const wordsVis = mods.words == null || mods.words >= 1 ? nWords : Math.ceil(nWords * clamp(mods.words, 0, 1) - 1e-6);
     const hlWords = mods.hl == null ? -1 : Math.ceil(nWords * mods.hl - 1e-6);
     const wave = mods.wave == null ? null : Math.round(mods.wave * 30) / 30;
-    const key = JSON.stringify([full, st, vis, wordsVis, hlWords, wave, mult, unit, this.ver]);
+    const key = JSON.stringify([full, st, vis, wordsVis, hlWords, wave, mult, unit, this.ver, c.kw || null]);
     const cached = this.textCache[c.id];
     if (cached && cached.key === key) return cached;
     Fonts.ensure(st.font);
@@ -125,6 +126,9 @@ const Comp = {
     // gambar per potongan (kata atau huruf) agar animasi kata/karaoke/gelombang bisa
     const perChar = wave != null || vis < full.length;
     let charIdx = 0, wordIdx = 0;
+    const wordList = full.match(/\S+/g) || [];
+    const kwFill = st.kwColor || '#3ddc97';
+    const isKw = wi => kwSet && wordList[wi] && kwSet.has(wordList[wi].toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''));
     d.lines.forEach((line, i) => {
       const y0 = d.pad + i * d.lh + d.lh / 2;
       let x = align === 'left' ? d.pad : align === 'right' ? d.W - d.pad - d.widths[i] : (d.W - d.widths[i]) / 2;
@@ -138,7 +142,7 @@ const Comp = {
         const visible = charIdx < vis && (isSpace || Math.max(0, myWord) < wordsVis);
         if (visible && !isSpace) {
           const y = wave != null ? y0 + Math.sin(wave * 5 + charIdx * .55) * d.px * .14 : y0;
-          const col = hlWords >= 0 && myWord < hlWords ? hlFill : fill;
+          const col = hlWords >= 0 && myWord < hlWords ? hlFill : isKw(Math.max(0, myWord)) ? kwFill : fill;
           if (st.stroke.on && d.sw > 0) { setShadow(); g.strokeStyle = st.stroke.color; g.lineWidth = d.sw * 2; g.strokeText(tok, x, y); clearShadow(); }
           else setShadow();
           g.fillStyle = col; g.fillText(tok, x, y);
@@ -171,14 +175,16 @@ const Comp = {
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="600" height="600">${s.svg}</svg>`);
     return null;
   },
-  stickerCanvas(c, rk) {
+  stickerCanvas(c, rk, t) {
     const p = P(), unit = Math.min(p.width, p.height) / 1080;
     const mult = clamp(Math.round(rk * clamp(c.scale || 1, 1, 3) * 4) / 4, .25, 4);
     const sk = c.sk;
-    const aw = sk.type === 'shape' ? (sk.aw || 1) : 1, ah = sk.type === 'shape' ? (sk.ah || 1) : 1;
+    const sized = sk.type === 'shape' || sk.type === 'dyn';
+    const aw = sized ? (sk.aw || 1) : 1, ah = sized ? (sk.ah || 1) : 1;
     const base = 320 * unit * mult;
     const W = Math.max(4, Math.round(base * aw)), H = Math.max(4, Math.round(base * ah));
-    const key = JSON.stringify([sk, W, H]);
+    const fq = sk.type === 'dyn' ? Math.round((t || 0) * p.fps) : 0;
+    const key = JSON.stringify([sk, W, H, fq, sk.type === 'dyn' ? Dyn.ver : 0]);
     const cached = this.stickerCache[c.id];
     if (cached && cached.key === key) return cached;
     const cv = (cached && cached.canvas) || document.createElement('canvas');
@@ -191,6 +197,7 @@ const Comp = {
     } else if (sk.type === 'svg') {
       const img = this.svgImage(sk.v); if (img) g.drawImage(img, 0, 0, W, H); else return { canvas: cv, mult, ver: -1, key: null, pending: true };
     } else if (sk.type === 'shape') this.drawShape(g, sk, W, H);
+    else if (sk.type === 'dyn') Dyn.draw(g, sk, W, H, t || 0);
     const out = { key, canvas: cv, mult, ver: (cached ? cached.ver : 0) + 1 };
     this.stickerCache[c.id] = out;
     return out;
@@ -234,7 +241,7 @@ const Comp = {
       const tc = this.textCanvas(c, mods, rk);
       src = { key: 't:' + c.id, el: tc.canvas, ver: tc.ver }; sw = tc.canvas.width / tc.mult; sh = tc.canvas.height / tc.mult;
     } else if (c.type === 'sticker') {
-      const sc = this.stickerCanvas(c, rk); if (sc.pending) return null;
+      const sc = this.stickerCanvas(c, rk, t); if (sc.pending) return null;
       src = { key: 's:' + c.id, el: sc.canvas, ver: sc.ver }; sw = sc.canvas.width / sc.mult; sh = sc.canvas.height / sc.mult;
     } else return null;
     const cr = c.crop || { l: 0, t: 0, r: 0, b: 0 };
@@ -253,6 +260,7 @@ const Comp = {
     L.fx = (c.fx || []).map(f => ({ id: f.id, int: f.int == null ? 1 : f.int, speed: f.speed || 1, time: lt, dur: c.dur }));
     if (mods.blur > .001) L.fx.push({ id: 'blur', int: mods.blur, time: lt, speed: 1 });
     L.col = media ? this.colorParams(c.adj, c.filter) : null;
+    if (media && c.grade && Grade.active(c.grade)) L.grade = c.grade;
     if (c.chroma && c.chroma.on) { const k = hexToRgb(c.chroma.color); L.chroma = { r: k[0], g: k[1], b: k[2], sim: c.chroma.sim, smooth: c.chroma.smooth, spill: c.chroma.spill || 0 }; }
     if (media && c.cut && c.cut.on) {
       const sg = Seg.mask(c, src.el, c.type === 'video' ? (src.el.seeking ? null : src.el.currentTime) : 0);
@@ -299,7 +307,7 @@ const Comp = {
         const lt = t - c.start;
         if (c.type === 'effect') fr.items.push({ kind: 'fx', id: c.fxId, int: c.int, speed: c.speed || 1, time: lt, dur: c.dur });
         else if (c.type === 'filter') { const col = this.colorParams(null, { id: c.filterId, int: c.int }); if (col) fr.items.push({ kind: 'adj', col }); }
-        else if (c.type === 'adjust') { const col = this.colorParams(c.adj, null); if (col) fr.items.push({ kind: 'adj', col }); }
+        else if (c.type === 'adjust') { const col = this.colorParams(c.adj, null); const grade = c.grade && Grade.active(c.grade) ? c.grade : null; if (col || grade) fr.items.push({ kind: 'adj', col, grade }); }
         else {
           const L = this.layer(c, t, rk); if (!L) continue;
           if (L.seg && L.cutMode === 'blur') {

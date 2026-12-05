@@ -5,6 +5,7 @@
    ========================================================= */
 const PANELS = [
   { id: 'media', n: 'Media', ic: 'media' },
+  { id: 'smart', n: 'Alat AI', ic: 'ai' },
   { id: 'templates', n: 'Templat', ic: 'grid' },
   { id: 'audio', n: 'Audio', ic: 'music' },
   { id: 'text', n: 'Teks', ic: 'text' },

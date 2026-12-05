@@ -348,6 +348,7 @@ const Act = {
 const MT_MAIN = [
   { ic: 'media', n: 'Edit', fn: () => App.mEdit() },
   { ic: 'plus', n: 'Media', fn: () => App.openPanel('media') },
+  { ic: 'ai', n: 'Alat AI', fn: () => App.openPanel('smart') },
   { ic: 'grid', n: 'Templat', fn: () => App.openPanel('templates') },
   { ic: 'music', n: 'Audio', fn: () => App.openPanel('audio') },
   { ic: 'text', n: 'Teks', fn: () => App.openPanel('text') },
@@ -389,6 +390,12 @@ const MT_CLIP = {
     { ic: 'ai', n: 'Hapus Latar', fn: () => App.openSection('ai', c) },
     { ic: 'sticker', n: 'Retouch', fn: () => App.openSection('retouch', c) },
     { ic: 'filter', n: 'Warna AI', fn: () => App.openSection('autocolor', c) },
+    { ic: 'filter', n: 'Look', fn: () => App.openSection('looks', c) },
+    { ic: 'adjust', n: 'Kurva', fn: () => App.openSection('curves', c) },
+    { ic: 'adjust', n: 'HSL', fn: () => App.openSection('hsl', c) },
+    { ic: 'zoomIn', n: 'Zoom Auto', fn: () => App.openSection('zoom', c) },
+    { ic: 'fit', n: 'Lacak', fn: () => App.openSection('track', c) },
+    c.type === 'video' ? { ic: 'split', n: 'Adegan', fn: () => Smart.detectScenes(c) } : null,
     c.type === 'video' ? { ic: 'reverse', n: 'Mundur', fn: () => Pro.reverse(c) } : null,
     c.type === 'video' ? { ic: 'anim', n: 'Stabilkan', fn: () => Pro.stabilize(c, .6) } : null,
     { ic: 'mask', n: 'Sensor', fn: () => Pro.censor(c) },
@@ -403,7 +410,9 @@ const MT_CLIP = {
   text: c => [
     { ic: 'edit', n: 'Edit', fn: () => App.openSection('text', c) },
     { ic: 'text', n: 'Gaya', fn: () => App.openSection('textstyle', c) },
+    { ic: 'ai', n: 'Gaya Viral', fn: () => App.openSection('capstyle', c) },
     { ic: 'mic', n: 'Bacakan', fn: () => App.openSection('tts', c) },
+    { ic: 'fit', n: 'Lacak', fn: () => App.openSection('track', c) },
     { ic: 'anim', n: 'Animasi', fn: () => App.openSection('anim', c) },
     { ic: 'overlay', n: 'Posisi', fn: () => App.openSection('transform', c) },
     { ic: 'opacity', n: 'Opasitas', fn: () => App.openSection('opacity', c) },
@@ -412,6 +421,7 @@ const MT_CLIP = {
   ],
   sticker: c => [
     { ic: 'sticker', n: 'Stiker', fn: () => App.openSection('sticker', c) },
+    { ic: 'fit', n: 'Lacak', fn: () => App.openSection('track', c) },
     { ic: 'anim', n: 'Animasi', fn: () => App.openSection('anim', c) },
     { ic: 'overlay', n: 'Posisi', fn: () => App.openSection('transform', c) },
     { ic: 'opacity', n: 'Opasitas', fn: () => App.openSection('opacity', c) },
@@ -452,6 +462,7 @@ const App = {
     addEventListener('resize', debounce(() => this.setMode(), 120));
     this.setupPwa();
     await Home.render();
+    Hub.render();
     await this.handleIncoming();
     this.desktopLink();
     this.androidLink();
@@ -461,7 +472,7 @@ const App = {
   setupIcons() {
     setIcon($('#btn-back'), 'home'); setIcon($('#btn-undo'), 'undo'); setIcon($('#btn-redo'), 'redo');
     setIcon($('#btn-m-undo'), 'undo'); setIcon($('#btn-m-redo'), 'redo');
-    setIcon($('#btn-help'), 'keyboard'); setIcon($('#btn-export'), 'upload', 'Ekspor');
+    setIcon($('#btn-help'), 'keyboard'); setIcon($('#btn-palette'), 'search'); setIcon($('#btn-export'), 'upload', 'Ekspor');
     setIcon($('#btn-prev'), 'prev'); setIcon($('#btn-next'), 'next'); setIcon($('#btn-play'), 'play');
     setIcon($('#btn-snap'), 'image'); setIcon($('#btn-full'), 'full');
     setIcon($('#sheet-back'), 'chevD'); setIcon($('#sheet-ok'), 'check');
@@ -487,6 +498,7 @@ const App = {
     $('#btn-quick-ratio').onclick = () => this.newProjectDialog();
     $('#btn-quick-help').onclick = () => this.showHelp();
     $('#btn-quick-tpl').onclick = () => Templates.open();
+    $('#btn-palette').onclick = $('#btn-palette-home').onclick = () => Palette.open();
     $('#btn-home-settings').onclick = () => this.settingsDlg();
     $('#proj-search').oninput = () => Home.render();
     $('#btn-back').onclick = () => this.closeProject();
@@ -880,6 +892,7 @@ const App = {
       { label: 'Ekspor video', icon: 'upload', key: 'Ctrl+E', action: () => Exporter.open() },
       { label: 'Ekspor audio (WAV)', icon: 'music', action: () => Exporter.exportWav() },
       { label: 'Ambil foto frame (PNG)', icon: 'image', action: () => Exporter.exportFrame() },
+      { label: 'Ekspor GIF animasi', icon: 'image', action: () => Gif.export() },
       { label: 'Ekspor subtitle (SRT)', icon: 'srt', action: () => Captions.exportSrt() },
       { label: 'Simpan file proyek (.klmcut)', icon: 'save', action: () => this.exportProjectFile() },
       { sep: true },
@@ -963,15 +976,16 @@ const App = {
   openPanel(id, o = {}) {
     if (!this.mode) { Panels.show(id); return; }
     const p = PANELS.find(x => x.id === id);
-    this.openSheet(o.title || (p ? p.n : id), body => Panels.render(id, body, Object.assign({ mobile: true }, o)), { panel: id, tall: ['media', 'sticker', 'text', 'audio', 'captions'].includes(id) });
+    this.openSheet(o.title || (p ? p.n : id), body => Panels.render(id, body, Object.assign({ mobile: true }, o)), { panel: id, tall: ['media', 'sticker', 'text', 'audio', 'captions', 'smart'].includes(id) });
   },
   openSection(key, c) {
-    const titles = { transform: 'Posisi & ukuran', opacity: 'Opasitas', crop: 'Crop', mask: 'Masker', chroma: 'Kunci warna', clipfx: 'Efek klip', filter: 'Filter', adjust: 'Penyesuaian', anim: 'Animasi', speed: 'Kecepatan', audio: 'Volume', voice: 'Pengubah suara', text: 'Edit teks', textstyle: 'Gaya teks', sticker: 'Stiker', effectclip: 'Efek', filterclip: 'Filter', adjustclip: 'Penyesuaian', ratio: 'Format / rasio', canvas: 'Kanvas', project: 'Proyek', ai: 'Hapus latar & AI', retouch: 'Retouch wajah', autocolor: 'Warna AI', protools: 'Alat Pro', audiopro: 'Audio Pro', tts: 'Bacakan teks' };
-    this.openSheet(titles[key] || key, body => Insp.renderSection(key, c || null, body), { section: key, clipId: c ? c.id : null, tall: ['textstyle', 'adjust', 'project', 'text', 'speed', 'ai'].includes(key) });
+    const titles = { transform: 'Posisi & ukuran', opacity: 'Opasitas', crop: 'Crop', mask: 'Masker', chroma: 'Kunci warna', clipfx: 'Efek klip', filter: 'Filter', adjust: 'Penyesuaian', anim: 'Animasi', speed: 'Kecepatan', audio: 'Volume', voice: 'Pengubah suara', text: 'Edit teks', textstyle: 'Gaya teks', sticker: 'Stiker', effectclip: 'Efek', filterclip: 'Filter', adjustclip: 'Penyesuaian', ratio: 'Format / rasio', canvas: 'Kanvas', project: 'Proyek', ai: 'Hapus latar & AI', retouch: 'Retouch wajah', autocolor: 'Warna AI', protools: 'Alat Pro', audiopro: 'Audio Pro', tts: 'Bacakan teks', looks: 'Look & LUT', curves: 'Kurva warna', hsl: 'HSL', zoom: 'Zoom otomatis', track: 'Pelacakan gerak', capstyle: 'Gaya viral', dyn: 'Lapisan dinamis' };
+    this.openSheet(titles[key] || key, body => Insp.renderSection(key, c || null, body), { section: key, clipId: c ? c.id : null, tall: ['textstyle', 'adjust', 'project', 'text', 'speed', 'ai', 'looks', 'curves', 'capstyle'].includes(key) });
   },
 
   /* ---------- keyboard ---------- */
   onKey(e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K') && !$('#modal-root .mbg')) { e.preventDefault(); Palette.open(); return; }
     if (this.view !== 'editor' || !P()) return;
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) { if (e.key === 'Escape') t.blur(); return; }
@@ -1046,7 +1060,7 @@ const Home = {
       grid.append(card);
     }
     if (navigator.storage && navigator.storage.estimate) {
-      navigator.storage.estimate().then(est => { $('#home-foot').textContent = `Penyimpanan terpakai ${fmtBytes(est.usage)} dari ${fmtBytes(est.quota)} · Semua data tersimpan di perangkat ini`; }).catch(() => { });
+      navigator.storage.estimate().then(est => { $('#home-foot').innerHTML = `Penyimpanan terpakai ${fmtBytes(est.usage)} dari ${fmtBytes(est.quota)} · Semua data tersimpan di perangkat ini · <a href="privasi.html" style="color:var(--tx2)">Kebijakan privasi</a>`; }).catch(() => { });
     }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   },

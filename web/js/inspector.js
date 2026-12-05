@@ -3,14 +3,14 @@
    KLM Cut — inspektor properti (panel kanan / sheet di HP)
    ========================================================= */
 const TABS = {
-  video: [['Video', ['transform', 'blend', 'crop']], ['AI & Pro', ['ai', 'retouch', 'protools']], ['Animasi', ['anim']], ['Kecepatan', ['speed']], ['Warna', ['autocolor', 'filter', 'adjust']], ['Efek', ['clipfx', 'mask', 'chroma']], ['Audio', ['audio', 'audiopro', 'voice']]],
-  image: [['Gambar', ['transform', 'blend', 'crop']], ['AI & Pro', ['ai', 'retouch', 'protools']], ['Animasi', ['anim']], ['Warna', ['autocolor', 'filter', 'adjust']], ['Efek', ['clipfx', 'mask', 'chroma']]],
-  text: [['Teks', ['text', 'tts']], ['Gaya', ['textstyle']], ['Posisi', ['transform', 'blend']], ['Animasi', ['anim']]],
-  sticker: [['Stiker', ['sticker', 'transform', 'blend']], ['Animasi', ['anim']]],
+  video: [['Video', ['transform', 'blend', 'crop']], ['AI & Pro', ['ai', 'retouch', 'protools', 'zoom', 'track']], ['Animasi', ['anim']], ['Kecepatan', ['speed']], ['Warna', ['autocolor', 'looks', 'filter', 'adjust']], ['Grading', ['curves', 'hsl']], ['Efek', ['clipfx', 'mask', 'chroma']], ['Audio', ['audio', 'audiopro', 'voice']]],
+  image: [['Gambar', ['transform', 'blend', 'crop']], ['AI & Pro', ['ai', 'retouch', 'protools', 'zoom', 'track']], ['Animasi', ['anim']], ['Warna', ['autocolor', 'looks', 'filter', 'adjust']], ['Grading', ['curves', 'hsl']], ['Efek', ['clipfx', 'mask', 'chroma']]],
+  text: [['Teks', ['text', 'tts']], ['Gaya viral', ['capstyle']], ['Gaya', ['textstyle']], ['Posisi', ['transform', 'blend', 'track']], ['Animasi', ['anim']]],
+  sticker: [['Stiker', ['sticker', 'transform', 'blend', 'track']], ['Animasi', ['anim']]],
   audio: [['Audio', ['audio', 'audiopro']], ['Kecepatan', ['speed']], ['Efek suara', ['voice']]],
   effect: [['Efek', ['effectclip']]],
   filter: [['Filter', ['filterclip']]],
-  adjust: [['Penyesuaian', ['adjustclip']]],
+  adjust: [['Penyesuaian', ['adjustclip']], ['Grading', ['looks', 'curves', 'hsl']]],
 };
 const TYPE_COLOR = { video: 'var(--c-video)', image: 'var(--c-image)', audio: 'var(--c-audio)', text: 'var(--c-text)', sticker: 'var(--c-sticker)', effect: 'var(--c-effect)', filter: 'var(--c-filter)', adjust: 'var(--c-adjust)' };
 const TYPE_ICON = { video: 'media', image: 'image', audio: 'music', text: 'text', sticker: 'sticker', effect: 'effects', filter: 'filter', adjust: 'adjust' };

@@ -84,6 +84,7 @@ const Exporter = {
       h('div', { class: 'btn-row' },
         UI.btn('Audio saja (WAV)', 'music', () => { $('.modal').close(null); this.exportWav(nm.value); }),
         UI.btn('Frame ini (PNG)', 'image', () => { $('.modal').close(null); this.exportFrame(); }),
+        UI.btn('GIF animasi', 'image', () => { $('.modal').close(null); Gif.export(); }),
         UI.btn('File proyek', 'save', () => { $('.modal').close(null); App.exportProjectFile(); })));
     const r = await modal({ title: 'Ekspor video', body, buttons: [{ label: 'Batal', value: null, cls: 'ghost' }, { label: 'Ekspor', value: 'go', cls: 'accent' }] });
     if (r !== 'go') return;
@@ -92,6 +93,7 @@ const Exporter = {
     await this.run(s);
   },
   async run(s) {
+    await Dyn.ensure();
     if (s.fmt === 'mp4' && window.VideoEncoder && window.VideoFrame) {
       const sc = s.res / Math.min(P().width, P().height);
       const W = Math.round(P().width * sc / 2) * 2, H = Math.round(P().height * sc / 2) * 2;

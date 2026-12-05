@@ -82,7 +82,7 @@ public class MainActivity extends Activity {
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setUserAgentString(s.getUserAgentString() + " KLMCutAndroid/1.1");
+        s.setUserAgentString(s.getUserAgentString() + " KLMCutAndroid/1.2");
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.addJavascriptInterface(new Bridge(), "KLMAndroid");
 

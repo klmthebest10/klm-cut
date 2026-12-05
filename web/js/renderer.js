@@ -19,6 +19,8 @@ uniform float u_rot, u_colorOn, u_maskType;
 uniform vec4 u_crop, u_a1, u_a2, u_a3, u_a4, u_sT, u_hT, u_key, u_mask, u_mask2;
 uniform vec3 u_key2;
 uniform sampler2D u_seg; uniform float u_segOn; uniform vec3 u_seg2;
+uniform sampler2D u_lut; uniform float u_lutOn; uniform vec2 u_lutN;
+vec3 lut3(vec3 c){ float N=u_lutN.x; c=clamp(c,0.,1.); float b=c.b*(N-1.); float b0=floor(b); float b1=min(b0+1.,N-1.); float f=b-b0; float y=(c.g*(N-1.)+.5)/N; float x=c.r*(N-1.)+.5; vec3 s0=texture2D(u_lut,vec2((b0*N+x)/(N*N),y)).rgb; vec3 s1=texture2D(u_lut,vec2((b1*N+x)/(N*N),y)).rgb; return mix(s0,s1,f); }
 float lum(vec3 c){ return dot(c,vec3(.2126,.7152,.0722)); }
 float hash(vec2 p){ vec3 p3=fract(vec3(p.xyx)*.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
 vec3 hueRot(vec3 c,float a){ vec3 k=vec3(.57735); float cs=cos(a),sn=sin(a); return c*cs+cross(k,c)*sn+k*dot(k,c)*(1.-cs); }
@@ -72,6 +74,7 @@ void main(){
     if(abs(u_a3.z)>.001){ float dv=distance(luv,vec2(.5)); col*=1.-u_a3.z*smoothstep(.25,.85,dv); }
     if(u_a3.w>0.) col+=(hash(gl_FragCoord.xy+u_a4.w*61.)-.5)*u_a3.w*.25;
   }
+  if(u_lutOn>.5) col=mix(col,lut3(col),u_lutN.y);
   if(u_maskType>.5){
     vec2 mp=lp-u_mask.xy*u_size;
     float c2=cos(u_mask2.x), s2=sin(u_mask2.x);
@@ -301,7 +304,9 @@ void main(){ vec4 c=clamp(tr(v_uv),0.,1.); gl_FragColor=c.a>.001?vec4(clamp(c.rg
     let segT = this.empty;
     if (L.seg && L.seg.data) { segT = this.segTex(L.src.key, L.seg); u.u_segOn = 1; u.u_seg2 = [L.seg.th == null ? .5 : L.seg.th, L.seg.soft == null ? .12 : L.seg.soft, L.seg.inv ? 1 : 0]; }
     else { u.u_segOn = 0; u.u_seg2 = [0, 0, 0]; }
-    return this.run(this.progs.layer, target, u, { u_tex: texInfo.t, u_seg: segT });
+    let lutT = this.empty; u.u_lutOn = 0; u.u_lutN = [2, 0];
+    if (L.grade) { const g = this.lutTex(L.grade); if (g) { lutT = g.t; u.u_lutOn = 1; u.u_lutN = [g.N, L.grade.int == null ? 1 : L.grade.int]; } }
+    return this.run(this.progs.layer, target, u, { u_tex: texInfo.t, u_seg: segT, u_lut: lutT });
   },
   segTex(key, seg) {
     const gl = this.gl, k = 'seg:' + key;
@@ -317,6 +322,19 @@ void main(){ vec4 c=clamp(tr(v_uv),0.,1.); gl_FragColor=c.a>.001?vec4(clamp(c.rg
       e.ver = seg.ver;
     }
     return e.t;
+  },
+  lutTex(grade) {
+    const lut = Grade.build(grade); if (!lut) return null;
+    const gl = this.gl, k = 'lut:' + lut.key;
+    let e = this.tex[k];
+    if (!e) {
+      e = this.tex[k] = { t: this.mkTex(), used: 0, N: lut.N };
+      gl.bindTexture(gl.TEXTURE_2D, e.t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, lut.N * lut.N, lut.N, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut.data);
+    }
+    e.used = this.frame;
+    return e;
   },
   effectPass(srcTex, dst, f) {
     const pr = this.fxProg(f.id); if (!pr) return false;
@@ -378,7 +396,7 @@ void main(){ vec4 c=clamp(tr(v_uv),0.,1.); gl_FragColor=c.a>.001?vec4(clamp(c.rg
         if (this.effectPass(A.tex, B, it)) swap();
       } else if (it.kind === 'adj') {
         const F = this.acquire();
-        this.layerPass({ t: A.tex, w: A.w, h: A.h }, { cx: fr.PW / 2, cy: fr.PH / 2, w: fr.PW, h: fr.PH, rot: 0, col: it.col }, F, sc);
+        this.layerPass({ t: A.tex, w: A.w, h: A.h }, { cx: fr.PW / 2, cy: fr.PH / 2, w: fr.PW, h: fr.PH, rot: 0, col: it.col, grade: it.grade }, F, sc);
         this.run(this.progs.comp, B, { u_opacity: it.opacity == null ? 1 : it.opacity, u_mode: 0 }, { u_base: A.tex, u_layer: F.tex });
         this.release(F); swap();
       }

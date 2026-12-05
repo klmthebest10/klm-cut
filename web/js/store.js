@@ -148,6 +148,7 @@ function newClip(type, props) {
 }
 function clipName(c) {
   if (c.type === 'text') return (c.text || '').split('\n')[0] || 'Teks';
+  if (c.type === 'sticker' && c.sk.type === 'dyn') return (DYN_BY[c.sk.v] || {}).n || 'Dinamis';
   if (c.type === 'sticker') return c.sk.type === 'emoji' ? c.sk.v : (c.sk.type === 'shape' ? (SHAPES.find(s => s.id === c.sk.v) || {}).n : (SVG_STICKER_BY_ID[c.sk.v] || {}).n) || 'Stiker';
   if (c.type === 'effect') return (EFFECT_BY_ID[c.fxId] || {}).n || 'Efek';
   if (c.type === 'filter') return (FILTER_BY_ID[c.filterId] || {}).n || 'Filter';
