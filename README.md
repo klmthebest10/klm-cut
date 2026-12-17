@@ -1,4 +1,4 @@
-# KLM Cut v1.2 — Editor Video Pro (PWA + Windows .exe + Android APK)
+# KLM Cut v1.3 — Editor Video Pro (PWA + Windows .exe + Android APK)
 
 Editor video lengkap yang berjalan di browser, bisa dipasang sebagai aplikasi di **HP (Android/iPhone)** dan **PC**, plus **Windows `.exe`** dan **APK Android**. Semua proyek & media tersimpan di perangkat (offline, tanpa server).
 
@@ -65,6 +65,14 @@ PWA butuh alamat **HTTPS**. Cara termudah dengan GitHub Pages:
 **Kanvas**: rasio Asli/16:9/9:16/1:1/4:5/4:3/3:4/21:9/2.35:1/2:1 · resolusi 480p–4K · 24–60 fps · latar warna, buram (otomatis dari video), atau gambar · latar warna & gradasi siap pakai.
 
 **Ekspor**: **MP4 (H.264)** frame-akurat lewat WebCodecs (kecepatan menyesuaikan perangkat, tidak ada frame hilang) · WebM · 480p–4K · 24/25/30/50/60 fps · 4 tingkat kualitas · audio saja (WAV) · foto frame (PNG) · subtitle (SRT) · file proyek `.klmcut` (backup/pindah perangkat) · bagikan langsung di HP.
+
+**Baru di v1.3 — Templat motion & preset gerak**
+- **42 templat motion** dalam 8 kategori (Tren, Beat, Bisnis, Intro, Teks, Slideshow, Acara, Klasik) dengan pratinjau bergerak dan pencarian: Velocity Edit, Jedag-Jedug DJ, 3D Zoom Foto, Photo Dump, Sebelum & Sesudah, POV Story, A Day in My Life, Glitch Beat, Kamera Jadul, Y2K Retro, Top 5 Countdown, Spin Transisi, Detak Cinta, Montase Gaming, Highlight Atlet, OOTD Fashion, Travel Vlog, Kilat Cepat, Split 3 Layar, Flash Sale, Showcase Produk, Menu Kuliner, Testimoni, Grand Opening, Intro Logo, Intro YouTube, Klip Podcast, Breaking News, Lirik Kinetik, Kata Motivasi, Polaroid, Album Keluarga, Wisuda, Save the Date, dan lainnya.
+- **Potongan pas di ketukan**: setiap templat membawa musiknya sendiri, dan durasi tiap slot dihitung dari tempo lagu, jadi potongan, kilat, dan zoom jatuh tepat di beat.
+- **Panel "Ganti bahan"**: klik slot bernomor untuk mengganti foto/video (durasi, gerak, dan transisi tetap), "Ganti semua media" sekaligus, ubah semua teks templat langsung, dan ganti musik (bawaan atau dari perangkat). Templat bisa dipakai tanpa memilih file dulu.
+- **5 musik beat baru** (bebas royalti, dibuat di perangkat): Phonk Drift, DJ Jedag-Jedug, Deep House, Trap Keras, Sinematik Epik.
+- **30 preset gerak** untuk klip video/foto, sekali klik: 3D Zoom, Zoom Hentak, Zoom Detak, Crash Zoom, Velocity, Velocity Ganda, Slow-mo Mulus, Guncang Beat, Kamera Genggam, Putar Masuk, Putar 360°, Flash Putih, Glitch Hit, Ken Burns, Parallax, dan lainnya (tab **Gerak** di inspektor).
+- **14 animasi teks kinetik**: pop per kata, mesin ketik, karaoke, gelombang, hantam, neon kedip, jeli, dan lainnya.
 
 **Baru di v1.2 — Studio Pro**
 - **Beranda "Alat AI & kreator"**: subtitle otomatis, hapus jeda, short otomatis, hapus latar, kamera + teleprompter, rekam layar, peredam bising, video ke GIF — langsung dari beranda, sekali klik.

@@ -1,12 +1,13 @@
-# KLM Cut v1.2 — Deploy preflight
+# KLM Cut v1.3 — Deploy preflight
 
-Tanggal: 5 Desember 2026 · cabang uji: `release/v1.2` · rilis utama: `main` (GitHub Pages + Releases "latest")
+Tanggal: 5 Desember 2026 · cabang uji: `release/v1.2` (berisi v1.2 + v1.3) · rilis utama: `main` (GitHub Pages + Releases "latest")
 
 ## Langkah 1 — Preflight
 
 | Cek | Hasil |
 |---|---|
 | Uji end-to-end (Playwright, Chrome headless) — `tests/test4.py`, `tests/test5.py` | LULUS: hapus jeda (2 jeda terdeteksi, −3,5 dtk), urungkan, deteksi adegan (3 adegan), grading (look/kurva/HSL/LUT .cube), 9 tab inspektor, lapisan dinamis (spektrum 360 frame + progress), gaya subtitle viral + kata kunci, pecah subtitle, pelacakan gerak (45 keyframe), zoom otomatis, GIF (GIF89a 125 KB), edit transkrip, short otomatis (proyek 9:16 baru), panel Alat AI desktop & HP, ekspor MP4 480p dengan lapisan baru (1,7 MB). Tanpa error halaman. |
+| Uji v1.3 (`tests/test6.py`) | LULUS: 34 templat motion baru dibuat & dirender tanpa error (semua punya slot dan musik), slot tetap sejajar ketukan setelah preset kecepatan dan penggantian media, ganti satu slot / semua slot / musik / teks, 30 preset gerak (video & foto), 14 animasi teks, ekspor MP4 templat Jedag-Jedug (1,4 MB). Regresi v1.2 (`test4.py`) tetap lulus. |
 | Paritas fitur (`parity.py`) | Tidak dijalankan — proyek tidak punya `replica/features.csv`. |
 | Sapuan merek (`sweep.py --avoid "CapCut,Cap Cut,ByteDance" --domains capcut.com`) | Bersih (exit 0) setelah 1 kalimat di README diganti. |
 | Listing toko (`listing.py`) | Tidak berlaku — belum rilis ke Play Store/App Store. |

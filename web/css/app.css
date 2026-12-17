@@ -527,3 +527,82 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 .hsl-dot.on{box-shadow:0 0 0 2px var(--bg1),0 0 0 4px #fff}
 .hsl-dot.set::after{content:"";position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg1)}
 .curve-cv{border-radius:var(--r);touch-action:none;cursor:crosshair;border:1px solid var(--line)}
+
+/* =========================================================
+   v1.3 — templat motion & preset gerak
+   ========================================================= */
+.tpl-modal{width:100%;min-width:0}
+.tpl-modal .inp[type=search]{width:100%;box-sizing:border-box}
+.tpl-grid{align-items:start}
+.tpl-modal .inp[type=search],.tpl-cats+.tpl-grid{margin-top:10px}
+.tpl-cats{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.tpl-cats .chip{flex:none}
+.tpl-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tpl-th{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.tpl-th .tpl-bg{position:absolute;inset:-12%;transform-origin:50% 50%}
+.tpl-th .emo{position:relative;font-size:40px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.tpl-th .tpl-new{position:absolute;left:6px;top:6px;font:800 9.5px/1 var(--font);padding:4px 6px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;max-width:calc(100% - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl-th .tpl-dur{position:absolute;right:6px;bottom:6px;font:700 10px var(--mono);padding:2px 5px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff}
+.tpl-th .badge{left:6px;right:auto;bottom:6px;top:auto}
+.tile:hover .tpl-th .tpl-bg,.tile:hover .tpl-th .emo{animation-play-state:running}
+.tpl-th .tpl-bg,.tpl-th .emo,.mo-th .mo-box,.mo-th b{animation-duration:1.6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+@media (prefers-reduced-motion:no-preference){
+  .m-zoom .tpl-bg,.m-zoom .mo-box{animation-name:kz}
+  .m-zoomout .tpl-bg,.m-zoomout .mo-box{animation-name:kzo}
+  .m-pop .emo,.m-pop .mo-box{animation-name:kpop}
+  .m-pulse .emo,.m-pulse .mo-box{animation-name:kpulse;animation-duration:.9s}
+  .m-shake .tpl-bg,.m-shake .mo-box{animation-name:kshake;animation-duration:.5s}
+  .m-speed .tpl-bg,.m-speed .mo-box{animation-name:kspeed}
+  .m-flick .tpl-bg,.m-flick .mo-box{animation-name:kflick;animation-duration:1s;animation-timing-function:steps(1)}
+  .m-flash .tpl-bg,.m-flash .mo-box{animation-name:kflash}
+  .m-glitch .tpl-bg,.m-glitch .mo-box{animation-name:kglitch;animation-duration:1.2s}
+  .m-spin .emo,.m-spin .mo-box{animation-name:kspin}
+  .m-swing .mo-box{animation-name:kswing}
+  .m-slide .tpl-bg,.m-slide .mo-box{animation-name:kslide;animation-duration:2.4s}
+  .m-float .emo,.m-float .mo-box{animation-name:kfloat;animation-duration:2.4s}
+  .m-drop .emo,.m-drop .mo-box{animation-name:kdrop}
+  .m-fade .emo,.m-fade .mo-box{animation-name:kfade;animation-duration:2.4s}
+  .m-wipe .tpl-bg{animation-name:kslide;animation-duration:2s}
+  .m-type .emo{animation-name:kpulse}
+}
+@keyframes kz{0%{transform:scale(1)}100%{transform:scale(1.35)}}
+@keyframes kzo{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes kpop{0%,100%{transform:scale(1)}20%{transform:scale(1.3)}35%{transform:scale(.92)}50%{transform:scale(1.05)}}
+@keyframes kpulse{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes kshake{0%,100%{transform:translate(0,0) scale(1.08)}25%{transform:translate(-3%,2%) scale(1.1)}50%{transform:translate(3%,-2%) scale(1.06)}75%{transform:translate(-2%,-3%) scale(1.1)}}
+@keyframes kspeed{0%{transform:scale(1.3) translateX(-6%);filter:blur(2px)}30%{transform:scale(1) translateX(0);filter:blur(0)}70%{transform:scale(1.02)}100%{transform:scale(1.3) translateX(6%);filter:blur(2px)}}
+@keyframes kflick{0%{filter:hue-rotate(0)}25%{filter:hue-rotate(70deg) brightness(1.2)}50%{filter:hue-rotate(160deg)}75%{filter:hue-rotate(250deg) brightness(1.15)}}
+@keyframes kflash{0%,100%{filter:brightness(1)}8%{filter:brightness(2.4)}30%{filter:brightness(1)}}
+@keyframes kglitch{0%,100%{transform:translate(0);filter:none}10%{transform:translate(-4%,1%);filter:hue-rotate(90deg) saturate(2)}14%{transform:translate(3%,-1%)}18%{transform:translate(0);filter:none}60%{transform:translate(2%,0) skewX(4deg);filter:hue-rotate(-60deg)}64%{transform:none;filter:none}}
+@keyframes kspin{0%{transform:rotate(-180deg) scale(.3);opacity:0}35%{transform:rotate(0) scale(1);opacity:1}100%{transform:rotate(0) scale(1)}}
+@keyframes kswing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes kslide{0%,100%{transform:translateX(-7%) scale(1.15)}50%{transform:translateX(7%) scale(1.15)}}
+@keyframes kfloat{0%,100%{transform:translateY(4%)}50%{transform:translateY(-4%)}}
+@keyframes kdrop{0%{transform:translateY(-120%)}40%{transform:translateY(0)}55%{transform:translateY(-10%)}70%,100%{transform:translateY(0)}}
+@keyframes kfade{0%,100%{opacity:.2;filter:blur(4px)}50%{opacity:1;filter:blur(0)}}
+
+/* slot "Ganti bahan" */
+.slot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slot-grid .th{position:relative;aspect-ratio:3/4;background:var(--bg3) center/cover}
+.slot-grid .slot-n{position:absolute;left:5px;top:5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--ac);color:var(--ac-ink);font:800 11px/20px var(--font);text-align:center}
+.slot-grid .slot-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff}
+.slot-grid .slot-ph svg.ic{width:26px;height:26px}
+.slot-grid .tile.empty .th{outline:2px dashed var(--ac-line);outline-offset:-2px}
+.tpl-lbl{display:block;font-size:11.5px;color:var(--tx3);margin:10px 0 4px;font-weight:600}
+.tpl-ta{width:100%;resize:vertical;min-height:40px;line-height:1.4;padding:8px 10px}
+
+/* preset gerak */
+.sub-t{font:700 11px var(--font);color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+.mo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mo-th{position:relative;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg0)}
+.mo-th .mo-box{width:52%;height:52%;border-radius:6px;background:linear-gradient(135deg,var(--ac),#ff7a1f);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.mo-th.txt b{font:800 22px var(--font);color:var(--tx)}
+.tile.on .mo-th{box-shadow:inset 0 0 0 2px var(--ac)}
+.tile:not(:hover) .mo-th .mo-box{animation-play-state:paused}
+.is-m .mo-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.is-m .tile .mo-th .mo-box{animation-play-state:running}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip.on{background:var(--ac);color:var(--ac-ink)}
+.tpl-cats.chips{flex-wrap:nowrap}
+.modal.wide:has(.tpl-modal){width:min(1000px,100%)}
+.tpl-th .badge{white-space:nowrap;font-size:9.5px;max-width:calc(100% - 52px);overflow:hidden;text-overflow:ellipsis}

@@ -459,9 +459,9 @@ const Smart = {
     { id: 'in', n: 'Perbesar pelan' }, { id: 'out', n: 'Perkecil pelan' }, { id: 'punch', n: 'Hentak (punch-in)' },
     { id: 'panL', n: 'Geser kiri' }, { id: 'panR', n: 'Geser kanan' }, { id: 'ken', n: 'Ken Burns' }, { id: 'pulse', n: 'Denyut ketukan' }, { id: 'off', n: 'Hapus zoom' },
   ],
-  autoZoom(c, kind, amt = .18) {
+  autoZoom(c, kind, amt = .18, quiet) {
     if (!c || !['video', 'image'].includes(c.type)) { toast('Pilih klip video/foto'); return; }
-    Hist.save();
+    if (!quiet) Hist.save();
     c.kf = c.kf || {}; const D = c.dur, s0 = c.scale || 1;
     delete c.kf.scale; delete c.kf.x; delete c.kf.y;
     const K = (arr) => arr.map(([t, v]) => ({ t: clamp(t, 0, D), v }));
@@ -478,6 +478,7 @@ const Smart = {
     }
     for (const k of ['scale', 'x', 'y']) if (c.kf[k] && !c.kf[k].length) delete c.kf[k];
     c.kfEase = 'smooth';
+    if (quiet) return;
     App.changed({ tl: true, insp: true });
     toast(kind === 'off' ? 'Zoom dihapus' : 'Zoom otomatis diterapkan', null, 1500);
   },
@@ -964,7 +965,8 @@ const Palette = {
     add('Proyek baru', 'plus', () => App.newProject(), 'new buat');
     add('Kamera + teleprompter', 'record', () => CamRec.camera(), 'rekam webcam naskah prompter');
     add('Rekam layar', 'media', () => CamRec.screen(), 'screen capture');
-    add('Mulai dari templat', 'grid', () => Templates.open(), 'template');
+    add('Templat motion', 'grid', () => Templates.open(), 'template viral velocity jedag');
+    TEMPLATES.forEach(t => add('Templat: ' + t.n, 'grid', () => Templates.use(t), 'template ' + (t.cat || '')));
     if (ed) {
       add('Impor media', 'upload', () => App.importDialog(), 'tambah file video foto');
       add('Ekspor video', 'upload', () => Exporter.open(), 'render simpan mp4');
@@ -989,6 +991,7 @@ const Palette = {
         add('Hapus klip', 'trash', () => Act.del());
       }
       if (vis) {
+        MOTION_PRESETS.forEach(m => add('Gerak: ' + m.n, 'anim', () => Motion.apply(c, m.id), 'preset motion ' + m.cat));
         Smart.ZOOMS.forEach(z => add('Zoom: ' + z.n, 'zoomIn', () => Smart.autoZoom(c, z.id), 'ken burns'));
         LOOKS.forEach(l => add('Look sinematik: ' + l.n, 'filter', () => { Hist.save(); Grade.ensure(c).look = l.id; Grade.changed(); App.changed({ insp: true }); }, 'lut grading warna'));
         add('Kurva warna', 'adjust', () => App.openSection('curves', c), 'curves rgb');

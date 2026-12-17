@@ -1,10 +1,10 @@
 /* KLM Cut — service worker: offline, cache runtime, share target */
-const VER = 'klmcut-v1.2.0';
+const VER = 'klmcut-v1.3.0';
 const RT = 'klmcut-runtime';
 const ASSETS = [
   './', 'index.html', 'privasi.html', 'manifest.webmanifest', 'css/app.css',
   'js/util.js', 'js/data.js', 'js/store.js', 'js/media.js', 'js/renderer.js', 'js/engine.js',
-  'js/timeline.js', 'js/preview.js', 'js/panels.js', 'js/inspector.js', 'js/mp4mux.js', 'js/pro.js', 'js/studio.js', 'js/export.js', 'js/app.js',
+  'js/timeline.js', 'js/preview.js', 'js/panels.js', 'js/inspector.js', 'js/mp4mux.js', 'js/pro.js', 'js/studio.js', 'js/motion.js', 'js/export.js', 'js/app.js',
   'icons/icon-32.png', 'icons/icon-64.png', 'icons/icon-96.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-256.png', 'icons/icon-512.png', 'icons/maskable-512.png',
 ];
 self.addEventListener('install', e => {

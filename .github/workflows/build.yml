@@ -64,8 +64,8 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.${{ github.run_number }}
-          name: KLM Cut v1.2.${{ github.run_number }}
+          tag_name: v1.3.${{ github.run_number }}
+          name: KLM Cut v1.3.${{ github.run_number }}
           body: |
             **Windows:** unduh `KLM-Cut.exe`, klik dua kali untuk membuka (bila muncul SmartScreen: *Info selengkapnya → Tetap jalankan*).
             **Android:** pasang `KLM-Cut.apk` (izinkan "install dari sumber tidak dikenal").
@@ -79,8 +79,8 @@ jobs:
         if: startsWith(github.ref, 'refs/heads/release/')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: uji-v1.2-${{ github.run_number }}
-          name: KLM Cut v1.2 (uji ${{ github.run_number }})
+          tag_name: uji-v1.3-${{ github.run_number }}
+          name: KLM Cut v1.3 (uji ${{ github.run_number }})
           prerelease: true
           make_latest: false
           body: Versi uji sebelum dirilis. Belum mengganti versi web maupun rilis utama.

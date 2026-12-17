@@ -350,6 +350,7 @@ const MT_MAIN = [
   { ic: 'plus', n: 'Media', fn: () => App.openPanel('media') },
   { ic: 'ai', n: 'Alat AI', fn: () => App.openPanel('smart') },
   { ic: 'grid', n: 'Templat', fn: () => App.openPanel('templates') },
+  { ic: 'replace', n: 'Ganti bahan', fn: () => App.openPanel('tplEdit') },
   { ic: 'music', n: 'Audio', fn: () => App.openPanel('audio') },
   { ic: 'text', n: 'Teks', fn: () => App.openPanel('text') },
   { ic: 'sticker', n: 'Stiker', fn: () => App.openPanel('sticker') },
@@ -390,6 +391,7 @@ const MT_CLIP = {
     { ic: 'ai', n: 'Hapus Latar', fn: () => App.openSection('ai', c) },
     { ic: 'sticker', n: 'Retouch', fn: () => App.openSection('retouch', c) },
     { ic: 'filter', n: 'Warna AI', fn: () => App.openSection('autocolor', c) },
+    { ic: 'anim', n: 'Gerak', fn: () => App.openSection('motion', c) },
     { ic: 'filter', n: 'Look', fn: () => App.openSection('looks', c) },
     { ic: 'adjust', n: 'Kurva', fn: () => App.openSection('curves', c) },
     { ic: 'adjust', n: 'HSL', fn: () => App.openSection('hsl', c) },
@@ -410,6 +412,7 @@ const MT_CLIP = {
   text: c => [
     { ic: 'edit', n: 'Edit', fn: () => App.openSection('text', c) },
     { ic: 'text', n: 'Gaya', fn: () => App.openSection('textstyle', c) },
+    { ic: 'anim', n: 'Kinetik', fn: () => App.openSection('textmotion', c) },
     { ic: 'ai', n: 'Gaya Viral', fn: () => App.openSection('capstyle', c) },
     { ic: 'mic', n: 'Bacakan', fn: () => App.openSection('tts', c) },
     { ic: 'fit', n: 'Lacak', fn: () => App.openSection('track', c) },
@@ -976,11 +979,11 @@ const App = {
   openPanel(id, o = {}) {
     if (!this.mode) { Panels.show(id); return; }
     const p = PANELS.find(x => x.id === id);
-    this.openSheet(o.title || (p ? p.n : id), body => Panels.render(id, body, Object.assign({ mobile: true }, o)), { panel: id, tall: ['media', 'sticker', 'text', 'audio', 'captions', 'smart'].includes(id) });
+    this.openSheet(o.title || (p ? p.n : id), body => Panels.render(id, body, Object.assign({ mobile: true }, o)), { panel: id, tall: ['media', 'sticker', 'text', 'audio', 'captions', 'smart', 'templates', 'tplEdit'].includes(id) });
   },
   openSection(key, c) {
-    const titles = { transform: 'Posisi & ukuran', opacity: 'Opasitas', crop: 'Crop', mask: 'Masker', chroma: 'Kunci warna', clipfx: 'Efek klip', filter: 'Filter', adjust: 'Penyesuaian', anim: 'Animasi', speed: 'Kecepatan', audio: 'Volume', voice: 'Pengubah suara', text: 'Edit teks', textstyle: 'Gaya teks', sticker: 'Stiker', effectclip: 'Efek', filterclip: 'Filter', adjustclip: 'Penyesuaian', ratio: 'Format / rasio', canvas: 'Kanvas', project: 'Proyek', ai: 'Hapus latar & AI', retouch: 'Retouch wajah', autocolor: 'Warna AI', protools: 'Alat Pro', audiopro: 'Audio Pro', tts: 'Bacakan teks', looks: 'Look & LUT', curves: 'Kurva warna', hsl: 'HSL', zoom: 'Zoom otomatis', track: 'Pelacakan gerak', capstyle: 'Gaya viral', dyn: 'Lapisan dinamis' };
-    this.openSheet(titles[key] || key, body => Insp.renderSection(key, c || null, body), { section: key, clipId: c ? c.id : null, tall: ['textstyle', 'adjust', 'project', 'text', 'speed', 'ai', 'looks', 'curves', 'capstyle'].includes(key) });
+    const titles = { transform: 'Posisi & ukuran', opacity: 'Opasitas', crop: 'Crop', mask: 'Masker', chroma: 'Kunci warna', clipfx: 'Efek klip', filter: 'Filter', adjust: 'Penyesuaian', anim: 'Animasi', speed: 'Kecepatan', audio: 'Volume', voice: 'Pengubah suara', text: 'Edit teks', textstyle: 'Gaya teks', sticker: 'Stiker', effectclip: 'Efek', filterclip: 'Filter', adjustclip: 'Penyesuaian', ratio: 'Format / rasio', canvas: 'Kanvas', project: 'Proyek', ai: 'Hapus latar & AI', retouch: 'Retouch wajah', autocolor: 'Warna AI', protools: 'Alat Pro', audiopro: 'Audio Pro', tts: 'Bacakan teks', looks: 'Look & LUT', curves: 'Kurva warna', hsl: 'HSL', zoom: 'Zoom otomatis', track: 'Pelacakan gerak', capstyle: 'Gaya viral', dyn: 'Lapisan dinamis', motion: 'Preset gerak', textmotion: 'Teks kinetik' };
+    this.openSheet(titles[key] || key, body => Insp.renderSection(key, c || null, body), { section: key, clipId: c ? c.id : null, tall: ['textstyle', 'adjust', 'project', 'text', 'speed', 'ai', 'looks', 'curves', 'capstyle', 'motion'].includes(key) });
   },
 
   /* ---------- keyboard ---------- */
